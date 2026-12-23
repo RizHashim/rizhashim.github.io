@@ -7,12 +7,12 @@
   <title>RizHashim</title>
   <style>
     :root {
-      --bg-amoled: #000000;      /* Pure black for AMOLED battery saving */
-      --bg-matte: #121212;       /* Dark matte surface for cards */
-      --border-subtle: #242424;  /* Soft edge without glare */
-      --text-primary: #e4e4e7;   /* Off-white text for easy reading */
-      --text-muted: #9ca3af;     /* Muted grey for descriptions */
-      --accent: #38bdf8;         /* Soft sky blue for links/tags */
+      --bg-amoled: #000000;
+      --bg-matte: #121212;
+      --border-subtle: #242424;
+      --text-primary: #e4e4e7;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
     }
 
     * {
@@ -165,7 +165,6 @@
         if (!response.ok) throw new Error("Failed to fetch repositories");
 
         const repos = await response.json();
-        // Hide the website repo itself and forked repos (remove !repo.fork if you want forks shown)
         const filtered = repos.filter(repo => repo.name.toLowerCase() !== `${username.toLowerCase()}.github.io`);
 
         if (filtered.length === 0) {
