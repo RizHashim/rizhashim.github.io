@@ -3,10 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Colors the mobile browser top status bar pitch black -->
+  <meta name="theme-color" content="#000000">
   <title>RizHashim</title>
+  <style>
+    :root {
+      --bg-amoled: #000000;      /* Pure black for AMOLED pixel shutoff */
+      --bg-matte: #121212;       /* Dark matte surface for cards */
+      --border-subtle: #242424;  /* Soft edge without bright glare */
+      --text-primary: #e4e4e7;   /* Off-white text (less eye strain than pure white) */
+      --text-muted: #9ca3af;     /* Muted grey for descriptions */
+      --accent: #38bdf8;         /* Soft sky blue for links/buttons */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-amoled);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    header {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--bg-matte);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello! Welcome to my website.</h1>
-  <p>My GitHub Pages site is live.</p>
+  <div class="container">
+    <header>
+      <h1>RizHashim</h1>
+      <p class="subtitle">Welcome to my personal space and GitHub project showcase.</p>
+    </header>
+
+    <main>
+      <div class="grid">
+        <article class="card">
+          <h2>Project One</h2>
+          <p>A short description of what this project does and the tools used to build it.</p>
+          <a href="https://github.com" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h2>Project Two</h2>
+          <p>Another project from my GitHub repositories, cleanly separated from my main site.</p>
+          <a href="https://github.com" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <p>Hosted on GitHub Pages</p>
+    </footer>
+  </div>
 </body>
 </html>
